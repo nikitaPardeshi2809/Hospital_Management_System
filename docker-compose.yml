@@ -4,6 +4,7 @@ services:
   db:
     image: postgres:15
     container_name: hospital_postgres
+    restart: unless-stopped
     environment:
       POSTGRES_DB: hospital_db
       POSTGRES_USER: postgres
@@ -19,8 +20,9 @@ services:
   app:
     build: .
     container_name: hospital_app
-    stdin_open: true  # Required for interactive input() menu
-    tty: true         # Required for interactive terminal display
+    restart: unless-stopped
+    ports:
+      - "80:80"
     depends_on:
       db:
         condition: service_healthy

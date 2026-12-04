@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ title }}</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f4f6f9; margin: 0; }
+        .header { background: #1f6f8b; color: white; text-align: center; padding: 20px; }
+        .box { max-width: 450px; margin: 30px auto; background: white; padding: 25px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.08); }
+        input { width: 100%; padding: 10px; margin: 8px 0 16px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; }
+        button { background: #1f6f8b; color: white; border: none; padding: 10px 20px; border-radius: 4px; cursor: pointer; width: 100%; }
+        a { display: block; text-align: center; margin-top: 15px; color: #1f6f8b; text-decoration: none; }
+    </style>
+</head>
+<body>
+    <div class="header"><h1>{{ title }}</h1></div>
+    <div class="box">
+        {% with messages = get_flashed_messages() %}{% if messages %}<p style="color:red;">{{ messages[0] }}</p>{% endif %}{% endwith %}
+        <form method="POST">
+            {% if page == "patient" %}
+                <input name="name" placeholder="Patient Name" required>
+                <input name="dob" type="date" required>
+                <input name="gender" placeholder="Gender" required>
+                <input name="phone" placeholder="Phone Number" required>
+                <input name="email" type="email" placeholder="Email" required>
+                <input name="address" placeholder="Address" required>
+            {% elif page == "doctor" %}
+                <input name="name" placeholder="Doctor Name" required>
+                <input name="specialization" placeholder="Specialization" required>
+                <input name="phone" placeholder="Phone Number" required>
+                <input name="email" type="email" placeholder="Email" required>
+                <input name="fee" type="number" step="0.01" placeholder="Consultation Fee" required>
+            {% elif page == "appointment" %}
+                <input name="patient_id" type="number" placeholder="Patient ID" required>
+                <input name="doctor_id" type="number" placeholder="Doctor ID" required>
+                <input name="appointment_date" type="datetime-local" required>
+                <input name="reason" placeholder="Reason for visit" required>
+            {% endif %}
+            <button type="submit">Submit</button>
+        </form>
+        <a href="/">← Back to Dashboard</a>
+    </div>
+</body>
+</html>
